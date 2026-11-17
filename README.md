@@ -11,13 +11,13 @@ A real-time automotive IoT demo that streams simulated vehicle telemetry to a Fa
 - Pydantic request validation and FastAPI ingestion/read endpoints.
 - A bounded in-memory telemetry history and anomaly alert feed.
 - A 0–100 health score with `HEALTHY`, `WARNING`, and `CRITICAL` states.
-- A live Streamlit control room with health banners, current metrics, time-series charts, and diagnostics.
+- A live Streamlit control room with health banners, delta metrics, Plotly gauges, time-series charts, and diagnostics.
 
 ## Tech Stack
 
 - **Backend API:** Python, FastAPI, Uvicorn, Pydantic
 - **Edge simulation:** Python, Requests
-- **Control room UI:** Streamlit, Pandas
+- **Control room UI:** Streamlit, Pandas, Plotly
 
 ## Architecture and Data Flow
 
@@ -73,7 +73,7 @@ FastAPI's interactive API documentation is available at `http://127.0.0.1:8000/d
 
 ### `dashboard.py` — Streamlit control room
 
-The dashboard requests `/telemetry` and `/alerts` on a one-second loop. It converts the telemetry records to a Pandas DataFrame, uses the newest row for the active vehicle banner and five KPI cards, and charts speed/temperature and health history. The alert panel displays the newest diagnostics first. If no telemetry has arrived, it shows a waiting state; if the API cannot be reached, it shows a backend connection message.
+The dashboard requests `/telemetry` and `/alerts` on a one-second loop. It converts the telemetry records to a Pandas DataFrame, uses the two newest rows to calculate KPI deltas, and draws Plotly speed, RPM, and temperature gauges. It charts speed and temperature history alongside a live diagnostics panel. If fewer than two readings have arrived, it shows a waiting state; if the API cannot be reached, it shows a backend connection message.
 
 The displayed health score summarizes the backend's current rule evaluation for each reading. The demo does not train a model, estimate future failures, or persist records across restarts.
 
