@@ -1,5 +1,7 @@
 # Connected Fleet Telematics & Predictive Maintenance Platform
 
+Follow one vehicle update from the [simulator](simulator.py) through the [API](backend.py) to the [dashboard](dashboard.py). Use `GET /telemetry` to inspect readings and `GET /alerts` to inspect triggered rules.
+
 A real-time automotive IoT demo that streams simulated vehicle telemetry to a FastAPI service, scores vehicle health with configurable rules, and presents live diagnostics in a Streamlit dashboard.
 
 > **Scope:** The maintenance score in this demo is rule-based anomaly detection, not a trained machine-learning model or a safety-certified diagnostic system. Thresholds and generated sensor values are illustrative.
