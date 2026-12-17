@@ -24,7 +24,7 @@ def evaluate_vehicle_health(data: VehicleTelemetry):
     if data.engine_temp_c >= 110.0:
         score -= 45
         severity = "CRITICAL"
-        issues.append(f"Engine Overheating ({data.engine_temp_c}°C > 110°C)")
+        issues.append(f"Engine Overheating ({data.engine_temp_c}°C >= 110°C)")
     elif data.engine_temp_c >= 103.0:
         score -= 15
         if severity != "CRITICAL":
